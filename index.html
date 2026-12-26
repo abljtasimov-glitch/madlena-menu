@@ -452,7 +452,7 @@ Object.assign(D,{
    <circle cx="48" cy="56" r="12" fill="#ffd6e0"/><circle cx="72" cy="56" r="12" fill="#fff6dc"/><circle cx="60" cy="42" r="12" fill="#8a5a3c"/>${dots([[56,38],[64,40],[60,46],[46,52],[74,54]],"#f6c24f",1.4)}${berry(66,32,"#d8434f")}`,"#fde2e8"),
 });
 const hashId=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%2147483646;return h+1};
-const artOf=it=>{if(it.img)return `<img class="dish" src="img/${it.img}.webp" alt="${it.name.replace(/"/g,'')}" loading="lazy">`;seed=hashId(it.id);const a=typeof it.art==="function"?it.art:D[it.art];return a?a():""};
+const artOf=it=>{if(it.img)return `<img class="dish" src="img/${it.img}.webp?v=2" alt="${it.name.replace(/"/g,'')}" loading="lazy">`;seed=hashId(it.id);const a=typeof it.art==="function"?it.art:D[it.art];return a?a():""};
 
 function heroCake(){return `<svg class="hero-cake" viewBox="0 0 240 210" aria-hidden="true"><g class="ink" filter="url(#sk)">
   <ellipse cx="120" cy="186" rx="104" ry="16" fill="#fff"/>
@@ -481,7 +481,7 @@ const MENU=[
   I("benedict","Завтрак Бенедикт","Нежные яйца пашот на хрустящем тосте с сёмгой и авокадо под сливочным соусом голландез.",2600),
   I("english","Английский завтрак","Два яйца, обжаренные колбаски, адыгейский сыр, свежий салат, белый багет и сливочное масло.",2700),
   I("kazbreak","Казахский завтрак","Казы, шужук, наваристая сорпа, воздушные баурсаки и натуральный курт.",3500),
-  I("omelette","Омлет с микс-салатом","Нежный омлет с тостами, овощным миксом и свежим салатом.",1500),
+  I("omelette","Омлет с микс-салатом","Нежный омлет с микс-салатом.",1500),
   I("omeletcheese","Омлет с сыром","Нежный омлет с расплавленным сыром, свежим салатом и лёгкой заправкой.",1800,"scramble"),
   I("scramble","Скрембл","Нежный сливочный скрембл из яиц с томатами черри, свежим салатом и хрустящим багетом.",1500),
   I("shakshuka","Шакшука","Яйца в ароматном томатном соусе с болгарским перцем, луком, пряными специями и свежей зеленью. Подаётся со сметаной и хрустящими гренками.",1500),
@@ -738,7 +738,7 @@ const MENU=[
   I("lemon30","Лимон 30 г","Добавка к напитку.",100,DIP("#f6d84a")),
  ]},
 ];
-const PHOTOS=["benedict", "english", "kazbreak", "omelette", "oatmeal", "waffle", "bliny", "greek", "beet", "salmonsalad", "tomyam", "cremesoup", "croissant", "club", "roll", "adzhahuri", "asianbeef", "burger", "udonbeef", "pmargherita", "ppepperoni", "psalmon", "hsausage", "htbone", "hribeye", "hchicken", "hthigh", "hwings", "hrustic", "hmedallions", "hrib", "hcheeks", "duck", "hsalmon", "kmeatballs", "dsnickers", "dpavlova", "dtiramisu", "chtary", "dtart", "cappuccino", "teaberry", "teaorange", "teamilk", "lemonade"];
+const PHOTOS=["benedict", "english", "kazbreak", "omelette", "oatmeal", "waffle", "bliny", "greek", "beet", "salmonsalad", "tomyam", "cremesoup", "croissant", "club", "roll", "adzhahuri", "asianbeef", "burger", "udonbeef", "pmargherita", "ppepperoni", "psalmon", "hsausage", "htbone", "hribeye", "hchicken", "hthigh", "hwings", "hrustic", "hmedallions", "hrib", "hcheeks", "duck", "hsalmon", "kmeatballs", "dsnickers", "dpavlova", "dtiramisu", "chtary", "dtart", "cappuccino", "teaberry", "teaorange", "teamilk", "lemonade", "omeletcheese", "olivier", "nuggets", "ramenbeef", "sandchick", "padthai", "bolognese", "pastashrimp", "pastasalmon", "pbolognese", "hkazyshuzhuk", "hribbeef", "kfruit", "eclstraw", "glace", "americano", "esptonic", "hotchoc", "msStraw", "msMilk", "smoothie", "kbanana", "kpear", "kraspberry", "ktiramisu", "kpistachio"];
 const ITEMS=MENU.flatMap(s=>s.items);ITEMS.forEach(i=>{if(PHOTOS.includes(i.id))i.img=i.id});
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const TAGS={spicy:["spicy","острое"],kids:["kids","детям"],hit:["hit","хит"]};
