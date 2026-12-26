@@ -377,6 +377,7 @@ const SLICE=(base,cream,top,bg="#f6e1d8",deco="")=>()=>wrap(`<path d="M24 76 L96
 const ROUND=(c,top,bg="#f3e3ee")=>()=>wrap(`<ellipse cx="60" cy="80" rx="34" ry="12" fill="${c}"/><rect x="26" y="56" width="68" height="24" fill="${c}"/><ellipse cx="60" cy="56" rx="34" ry="12" fill="${top}"/>`,bg);
 /* блюда */
 const D={
+ hkazyart:()=>P(`<ellipse cx="60" cy="64" rx="34" ry="26" fill="#f0cf8a"/>${[[44,56],[60,50],[76,58],[50,72],[68,74]].map(([x,y],i)=>ring(x,y,8,i%2?"#6b2b22":"#8a3a2a","#f3d6c8")).join("")}${leaves(5,84,82,6)}${tom(34,82)}`),
  scramble:()=>P(`${mound(60,62,26,"#ffd65a","#f0b52e")}${tom(84,82)}${tom(36,84)}${tom(88,46,4)}${leaves(4,38,44,5)}`),
  english:()=>P(`<rect x="28" y="70" width="22" height="18" rx="4" fill="#e8b46e" transform="rotate(-12 39 79)"/><rect class="ns" x="31" y="73" width="16" height="12" rx="3" fill="#fbe3b7" transform="rotate(-12 39 79)"/>
    <rect x="52" y="34" width="34" height="9" rx="4.5" fill="#a5532e" transform="rotate(12 69 38)"/><rect x="50" y="45" width="34" height="9" rx="4.5" fill="#c06a3b" transform="rotate(8 67 49)"/>
@@ -476,10 +477,21 @@ const MENU=[
   I("benedict","Завтрак Бенедикт","Хрустящий багет с авокадо, сёмгой, яйцом пашот и соусом голландез. Дополняется рукколой и томатами черри.",2300),
   I("shakshuka","Шакшука","Яйца в ароматном томатном соусе с болгарским перцем, луком, пряными специями и свежей зеленью. Подаётся со сметаной и хрустящими гренками.",1500),
   I("greenbuck","Зелёная гречка с яйцом пашот","Гречка в сливочном соусе с ароматным песто, двумя яйцами пашот и ореховым миксом.",2400),
+  I("bliny","Блины с курицей и грибами","Румяные блинчики с начинкой из курицы и шампиньонов, с микрозеленью.",null),
   I("oatmeal","Овсяная каша с бананом и семенами льна","Нежная овсяная каша на молоке с бананом и семенами льна.",1300),
   I("ricepor","Рисовая каша с ягодами","Кремовая рисовая каша на молоке со свежими ягодами и миксом семян.",1300),
   I("waffle","Бельгийская вафля с солёной карамелью","Воздушная бельгийская вафля с шариком мороженого, свежей клубникой и солёной карамелью.",2400),
   I("syrniki","Творожные сырники (3 шт)","Нежные домашние сырники с румяной корочкой. Подаются со сметаной и вареньем.",1700),
+ ]},
+ {id:"soups",title:"Супы",items:[
+  I("tomyam","Том ям","Острый тайский суп с креветками на кокосовом молоке. Подаётся с рисом и лаймом.",null,null,["spicy"]),
+  I("cremesoup","Крем-суп","Нежный крем-суп с сыром, подаётся с гренками и лимоном.",null),
+ ]},
+ {id:"sandwiches",title:"Сэндвичи и бургеры",items:[
+  I("burger","Бургер","Сочная говяжья котлета, сыр чеддер, свежие овощи и фирменный соус в булочке бриошь.",null),
+  I("club","Клаб-сэндвич","Тостовый хлеб гриль с ветчиной, сыром, томатами, огурцом и салатом.",null),
+  I("croissant","Круассан с ветчиной и сыром","Хрустящий круассан с ветчиной, сыром, томатом, огурцом и салатом.",null),
+  I("roll","Ролл с курицей","Тортилья с курицей, свежими овощами и соусом. Подаётся с халапеньо.",null),
  ]},
  {id:"snacks",title:"Закуски",items:[
   I("chebureki","Чебуреки с говядиной","Хрустящие золотистые чебуреки с сочной говяжьей начинкой и сметанным соусом.",2000),
@@ -497,6 +509,7 @@ const MENU=[
   I("beet","Свекольный салат с мандариновой ноткой","Запечённая свёкла, сыр фета, кедровые орехи и гранатовый соус с лёгкими цитрусовыми акцентами.",2900),
   I("caprese","Капрезе с мини-моцареллой","Томаты черри, мини-моцарелла, руккола и соус песто с бальзамическим кремом.",3200),
   I("asiansalad","Азиатский салат с говядиной","Сочная говядина, свежие овощи и пикантная корейская заправка.",3400,null,["spicy"]),
+  I("salmonsalad","Салат с сёмгой и авокадо","Сёмга, авокадо, огурец, томаты, руккола, сливочный сыр и кунжут.",null),
   I("olivier","Оливье с говядиной","Домашний оливье с отварной говядиной, свежими овощами и нежной заправкой.",2700),
  ]},
  {id:"mains",title:"Основные блюда",items:[
@@ -511,12 +524,24 @@ const MENU=[
   I("peppersteak","Пеппер-стейк","Сочный говяжий стейк с брокколи, эдамаме, томатами черри и перечным акцентом.",3500),
   I("udonbeef","Удон с говядиной","Лапша удон с говядиной и овощами в насыщенном пикантном азиатском соусе.",2800),
   I("udonchick","Удон с курицей","Лапша удон с куриным филе, овощами и пикантным соусом в азиатском стиле.",2400,null,["spicy"]),
+  I("duck","Утиная грудка с овощами","Утиная грудка с запечёнными овощами в пряном соусе.",null),
+  I("zharkoe","Жаркое в сковороде","Говядина с картофелем по-деревенски, перцем и томатами черри.",null),
   I("asianbeef","Мясо по-азиатски","Сочная говядина в азиатском соусе с овощами и рассыпчатым рисом.",3600),
  ]},
  {id:"hosper",title:"Хоспер",note:"Яркий вкус, сочное мясо и аромат живого огня",items:[
   I("hkazy","Казы с полентой","Казы, нежная полента и обжаренные овощи.",3490),
   I("hsteak","Стейк из говядины","С картофельными дольками и фирменным соусом.",4790),
   I("hsausage","Ассорти сосисок","Ассорти сосисок из говядины и конины, маринованный лук и картофель по-деревенски.",3290),
+  I("hribeye","Рибай из конины","Стейк на кости с замятым картофелем и луком.",null),
+  I("hrib","Говяжье ребро в лепёшке","Томлёное ребро в нежной лепёшке с авторским соусом.",null),
+  I("hwings","Куриные крылышки","Куриные крылышки с микс-салатом и маринованным луком.",null),
+  I("hkazyshuzhuk","Казы-шужук на лепёшке","Казы и шужук на лепёшке с овощным салатом.",null,"hkazyart"),
+  I("hmedallions","Медальоны с драниками","Медальоны с драниками и бургер-соусом.",null,"medallions"),
+  I("hthigh","Куриное бедро с сырной корочкой","Сочное куриное бедро с сырной корочкой и луковыми кольцами.",null),
+  I("hcheeks","Говяжьи щёчки","Томлёные говяжьи щёчки с овощным пюре.",null),
+  I("hrustic","Стейк по-деревенски","Сочный мясной стейк с хрустящим луком и овощным пюре.",null),
+  I("hsalmon","Стейк из сёмги","Стейк сёмги с овощами и сливочным соусом.",null),
+  I("hchicken","Цыплёнок гриль","Маринованный цыплёнок с картофелем фри, квашеной капустой, маринованным луком и соусом барбекю.",null),
   I("htbone","Стейк T-bone","Стейк на кости с овощами гриль и соусом барбекю.",5790,null,["hit"]),
  ]},
  {id:"sides",title:"Гарниры",items:[
@@ -553,6 +578,7 @@ const MENU=[
   I("dredvelvet","Красный бархат","Ярко-красные бисквиты со сливочно-сырным кремом.",1100,SLICE("#c62f3d","#fff6ee","#fff6ee")),
   I("desterhazy","Эстерхази","Ореховые коржи со сливочным кремом и фирменной глазурью.",2900,SLICE("#d9b27c","#fff3dd","#fbf3e6")),
   I("dbrownie","Брауни","Шоколадный брауни с влажной серединкой.",1000,SLICE("#5a3222","#3d2017","#6e3e2a")),
+  I("dtart","Ягодный тарт","Песочная корзиночка с нежным кремом и ягодной начинкой.",null),
   I("dkartoshka","Картошка","Классическое пирожное «Картошка» с какао.",350,ROUND("#7a4a30","#6a3e26")),
   I("chcherry","Чизкейк вишнёвый","Нежный чизкейк с вишней.",600,SLICE("#d9a35e","#fff3dd","#c8283a")),
   I("chapple","Чизкейк яблочный","Нежный чизкейк с яблоком.",1200,SLICE("#d9a35e","#fff3dd","#f2d27a")),
@@ -573,14 +599,20 @@ const MENU=[
   I("juice","Сок Gracio 1 л","Сок в ассортименте, уточните вкус у официанта.",1800,BOTTLE("#f29b2e","#f7c34a")),
   I("water05","Вода ASU 0,5 л","Без газа или с газом.",500,BOTTLE("#3b8fd0","#cfe8f7")),
   I("water1","Вода ASU 1 л","Без газа или с газом.",700,BOTTLE("#3b8fd0","#cfe8f7")),
+  I("cappuccino","Капучино","Эспрессо с нежной молочной пенкой.",null),
+  I("icelatte","Айс-латте карамельный","Холодный латте с карамелью.",null),
+  I("lemonade","Лимонад ягодный","Освежающий ягодный лимонад с лаймом и мятой.",null),
+  I("teaberry","Чай ягодный","Горячий чай с клюквой, малиной и лимоном.",null),
+  I("teaorange","Чай апельсиновый с мятой","Горячий чай с апельсином и свежей мятой.",null),
+  I("teamilk","Молочный чай с тары","Чай с молоком и обжаренным тары.",null),
   I("kidsjuice","Детский сок «Да да»","Сок для детей.",500,BOTTLE("#e6136a","#ffd4e4"),["kids"]),
  ]},
 ];
-const PHOTOS=["english","benedict","oatmeal","waffle","omelette","kazbreak","asianbeef","udonbeef","beet","greek","pmargherita","ppepperoni","psalmon","hkazy","hsteak","hsausage","htbone","dsnickers","dpavlova","dtiramisu","chtary"];
+const PHOTOS=["bliny","tomyam","cremesoup","duck","roll","club","croissant","burger","zharkoe","kmeatballs","salmonsalad","dtart","cappuccino","lemonade","icelatte","teaberry","teaorange","teamilk","hribeye","hrib","hwings","hthigh","hcheeks","hrustic","hsalmon","hchicken","english","benedict","oatmeal","waffle","omelette","kazbreak","asianbeef","udonbeef","beet","greek","pmargherita","ppepperoni","psalmon","hkazy","hsteak","hsausage","htbone","dsnickers","dpavlova","dtiramisu","chtary"];
 const ITEMS=MENU.flatMap(s=>s.items);ITEMS.forEach(i=>{if(PHOTOS.includes(i.id))i.img=i.id});
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const TAGS={spicy:["spicy","острое"],kids:["kids","детям"],hit:["hit","хит"]};
-const fmt=n=>n.toLocaleString("ru-RU")+" ₸";
+const fmt=n=>n==null?"? ₸":n.toLocaleString("ru-RU")+" ₸";
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 
@@ -599,7 +631,7 @@ function setQty(id,q,from){
   if($("#cartSheet"))renderCart();
 }
 function bill(){const s=totals().s,fee=order.mode==="table"?Math.round(s*0.1):0;return{s,fee,t:s+fee}}
-function totals(){let c=0,s=0;for(const[id,q]of Object.entries(cart)){if(!BY[id])continue;c+=q;s+=q*BY[id].price}return{c,s}}
+function totals(){let c=0,s=0;for(const[id,q]of Object.entries(cart)){if(!BY[id]||BY[id].price==null)continue;c+=q;s+=q*BY[id].price}return{c,s}}
 function updateBar(bump){
   if(!ORDER_MODE)return;const{c,s}=totals();const bar=$("#bar");
   bar.classList.toggle("show",c>0);$("#barCount").textContent=c;$("#barSum").textContent=fmt(s)+" →";
@@ -623,7 +655,7 @@ function render(){
 function card(it){
   return `<article class="card" data-open="${it.id}"><div class="tags">${it.tags.map(t=>`<span class="tag ${TAGS[t][0]}">${TAGS[t][1]}</span>`).join("")}</div>
     <div class="art">${artOf(it)}</div><h3>${it.name}</h3><p>${it.desc}</p>
-    <div class="bottom"><span class="price">${fmt(it.price)}</span>${ORDER_MODE?`<div data-ctl="${it.id}">${ctlHTML(it.id)}</div>`:""}</div></article>`;
+    <div class="bottom"><span class="price">${fmt(it.price)}</span>${ORDER_MODE&&it.price!=null?`<div data-ctl="${it.id}">${ctlHTML(it.id)}</div>`:""}</div></article>`;
 }
 
 /* sheet */
@@ -642,7 +674,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&closeCurrent)closeCurrent()}
 function openItem(id){
   const it=BY[id];
   openSheet(`<div class="big">${artOf(it)}</div><h3>${it.name}</h3><p class="lead">${it.desc}</p>
-    <div class="buy"><span class="price">${fmt(it.price)}</span>${ORDER_MODE?`<div data-ctl="${id}">${ctlHTML(id)}</div>`:`<span style="color:var(--choco2);font-size:14px">Закажите у официанта</span>`}</div>`);
+    <div class="buy"><span class="price">${fmt(it.price)}</span>${ORDER_MODE&&it.price!=null?`<div data-ctl="${id}">${ctlHTML(id)}</div>`:it.price==null?`<span style="color:var(--choco2);font-size:14px">Цену уточняйте у официанта</span>`:`<span style="color:var(--choco2);font-size:14px">Закажите у официанта</span>`}</div>`);
 }
 
 /* удиви меня */
