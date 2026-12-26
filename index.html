@@ -320,7 +320,7 @@ footer .ny span{display:inline-block;animation:glow 2s ease-in-out infinite}
 <canvas id="fx"></canvas>
 
 <script>
-const ORDER_MODE = /zakaz/.test(location.search+location.hash);
+const ORDER_MODE = true;
 document.getElementById("sub").textContent=ORDER_MODE?"Выберите блюда, нажмите «+» — и отправьте заказ в WhatsApp в одно касание.":"Завтраки весь день, салаты, паста, пицца и горячее. Нажмите на блюдо, чтобы прочитать описание.";
 if(ORDER_MODE)document.title="MadLena — меню с заказом";
 const PHONE = "+7 771 207 94 52";
@@ -665,7 +665,7 @@ const MENU=[
   I("esptonic","Эспрессо тоник","",1800,COFFEE("#5a3222")),
   I("hotchoc","Горячий шоколад 300 мл","",1100,COFFEE("#4a2418")),
  ]},
- {id:"tea",title:"Чай",note:"Цена за 300 мл; 750 мл — 2 300 ₸, 1 л — 2 800 ₸",items:[
+ {id:"tea",title:"Чай",note:"Нажмите «+» и выберите объём",items:[
   I("tea0","Чай апельсин — амаретто","Чайник 300 мл. Также есть 750 мл и 1 л.",1300,TEAPOT("#f29b2e")),
   I("tea1","Чай имбирный","Чайник 300 мл. Также есть 750 мл и 1 л.",1300,TEAPOT("#e8b04a")),
   I("tea2","Чай клубничный","Чайник 300 мл. Также есть 750 мл и 1 л.",1300,TEAPOT("#d8434f")),
@@ -693,7 +693,7 @@ const MENU=[
   I("honey","Мёд 30 г","",300,DIP("#f2b12e")),
   I("milkadd","Молоко 50 мл","",500,DIP("#fffaf0")),
  ]},
- {id:"lemonades",title:"Лимонады",note:"Цена за 500 мл; 1 л — 2 300 ₸",items:[
+ {id:"lemonades",title:"Лимонады",note:"Нажмите «+» и выберите объём",items:[
   I("lem0","Лимонад «Мохито»","500 мл. Также есть 1 л.",1300,CUP("#a8d86a","#e9f1df")),
   I("lem1","Лимонад киви — лайм","500 мл. Также есть 1 л.",1300,CUP("#8fc23a","#e9f1df")),
   I("lem2","Лимонад клубничный","500 мл. Также есть 1 л.",1300,CUP("#f05a6e","#e9f1df")),
@@ -741,6 +741,11 @@ const MENU=[
 const PHOTOS=["benedict", "english", "kazbreak", "omelette", "oatmeal", "waffle", "bliny", "greek", "beet", "salmonsalad", "tomyam", "cremesoup", "croissant", "club", "roll", "adzhahuri", "asianbeef", "burger", "udonbeef", "pmargherita", "ppepperoni", "psalmon", "hsausage", "htbone", "hribeye", "hchicken", "hthigh", "hwings", "hrustic", "hmedallions", "hrib", "hcheeks", "duck", "hsalmon", "kmeatballs", "dsnickers", "dpavlova", "dtiramisu", "chtary", "dtart", "cappuccino", "teaberry", "teaorange", "teamilk", "lemonade", "omeletcheese", "olivier", "nuggets", "ramenbeef", "sandchick", "padthai", "bolognese", "pastashrimp", "pastasalmon", "pbolognese", "hkazyshuzhuk", "hribbeef", "kfruit", "eclstraw", "glace", "americano", "esptonic", "hotchoc", "msStraw", "msMilk", "smoothie", "kbanana", "kpear", "kraspberry", "ktiramisu", "kpistachio"];
 const ITEMS=MENU.flatMap(s=>s.items);ITEMS.forEach(i=>{if(PHOTOS.includes(i.id))i.img=i.id});
 const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+/* объёмы чая и лимонадов: каждый объём добавляется в заказ отдельно */
+{const add=(it,sz)=>{it.sizes=sz.map(([l,p],n)=>{const v={...it,id:it.id+"~"+n,name:it.name.replace(/, 750 мл$/,"")+", "+l,price:p,label:l};BY[v.id]=v;return v});it.name=it.name.replace(/, 750 мл$/,"");it.desc=sz.map(x=>x[0]).join(" · ")};
+ const sec=id=>MENU.find(x=>x.id===id).items;
+ sec("tea").forEach(it=>{if(it.id==="teablack")add(it,[["750 мл",800],["1 л",1500]]);else if(it.price===1300&&it.id!=="teapumpkin")add(it,[["300 мл",1300],["750 мл",/персик/.test(it.name)?2800:2300],["1 л",2800]])});
+ sec("lemonades").forEach(it=>add(it,[["500 мл",1300],["1 л",2300]]))}
 const TAGS={spicy:["spicy","острое"],kids:["kids","детям"],hit:["hit","хит"]};
 const fmt=n=>n==null?"? ₸":n.toLocaleString("ru-RU")+" ₸";
 const $=s=>document.querySelector(s);
@@ -749,6 +754,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 /* ================== КОРЗИНА ================== */
 let cart={};
 try{cart=JSON.parse(localStorage.getItem("madlena-cart")||"{}")||{}}catch(e){cart={}}
+for(const id of Object.keys(cart)){const it=BY[id];if(it&&it.sizes)cart[it.sizes[0].id]=(cart[it.sizes[0].id]||0)+cart[id];if(!it||it.sizes||it.price==null)delete cart[id]}
 const save=()=>{try{localStorage.setItem("madlena-cart",JSON.stringify(cart))}catch(e){}};
 const qty=id=>cart[id]||0;
 const ctlHTML=id=>qty(id)?`<div class="step"><button data-dec="${id}" aria-label="Меньше">−</button><span>${qty(id)}</span><button data-inc="${id}" aria-label="Больше">+</button></div>`:`<button class="add" data-inc="${id}" aria-label="Добавить">+</button>`;
@@ -785,7 +791,7 @@ function render(){
 function card(it){
   return `<article class="card" data-open="${it.id}"><div class="tags">${it.tags.map(t=>`<span class="tag ${TAGS[t][0]}">${TAGS[t][1]}</span>`).join("")}</div>
     <div class="art">${artOf(it)}</div><h3>${it.name}</h3><p>${it.desc}</p>
-    <div class="bottom"><span class="price">${fmt(it.price)}</span>${ORDER_MODE&&it.price!=null?`<div data-ctl="${it.id}">${ctlHTML(it.id)}</div>`:""}</div></article>`;
+    <div class="bottom"><span class="price">${it.sizes?"от ":""}${fmt(it.price)}</span>${it.sizes?`<button class="add" data-open="${it.id}" aria-label="Выбрать объём">+</button>`:ORDER_MODE&&it.price!=null?`<div data-ctl="${it.id}">${ctlHTML(it.id)}</div>`:""}</div></article>`;
 }
 
 /* sheet */
@@ -803,8 +809,8 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&closeCurrent)closeCurrent()}
 
 function openItem(id){
   const it=BY[id];
-  openSheet(`<div class="big">${artOf(it)}</div><h3>${it.name}</h3><p class="lead">${it.desc}</p>
-    <div class="buy"><span class="price">${fmt(it.price)}</span>${ORDER_MODE&&it.price!=null?`<div data-ctl="${id}">${ctlHTML(id)}</div>`:it.price==null?`<span style="color:var(--choco2);font-size:14px">Цену уточняйте у официанта</span>`:`<span style="color:var(--choco2);font-size:14px">Закажите у официанта</span>`}</div>`);
+  openSheet(`<div class="big">${artOf(it)}</div><h3>${it.name}</h3><p class="lead">${it.sizes?"Выберите объём":it.desc}</p>
+    ${it.sizes?it.sizes.map(v=>`<div class="buy"><span class="price"><small style="font-size:15px">${v.label}</small> ${fmt(v.price)}</span><div data-ctl="${v.id}">${ctlHTML(v.id)}</div></div>`).join("")+"<!--":""}<div class="buy"><span class="price">${fmt(it.price)}</span>${ORDER_MODE&&it.price!=null?`<div data-ctl="${id}">${ctlHTML(id)}</div>`:it.price==null?`<span style="color:var(--choco2);font-size:14px">Цену уточняйте у официанта</span>`:`<span style="color:var(--choco2);font-size:14px">Закажите у официанта</span>`}</div>${it.sizes?"-->":""}`);
 }
 
 /* удиви меня */
@@ -814,7 +820,7 @@ function surprise(){
   const step=()=>{let it;do{it=ITEMS[Math.floor(Math.random()*ITEMS.length)]}while(it===last);last=it;artEl.innerHTML=artOf(it);nm.textContent=it.name;
     if(++n<16){delay*=1.16;setTimeout(()=>sh.isConnected&&step(),delay)}else done(it)};
   const done=it=>{sh.querySelector(".spin").classList.add("done");const r=artEl.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
-    sh.querySelector(".spin-more").innerHTML=`<p class="lead">${it.desc}</p><div class="hero-actions"><button class="btn btn-dark" data-open="${it.id}">Подробнее · ${fmt(it.price)}</button>${ORDER_MODE?`<button class="btn btn-light" data-inc="${it.id}">+ В заказ</button>`:""}</div>`};
+    sh.querySelector(".spin-more").innerHTML=`<p class="lead">${it.desc}</p><div class="hero-actions"><button class="btn btn-dark" data-open="${it.id}">Подробнее · ${it.sizes?"от ":""}${fmt(it.price)}</button>${ORDER_MODE&&it.price!=null&&!it.sizes?`<button class="btn btn-light" data-inc="${it.id}">+ В заказ</button>`:""}</div>`};
   step();
 }
 
